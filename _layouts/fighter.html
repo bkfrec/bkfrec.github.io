@@ -1,0 +1,67 @@
+---
+layout: default
+---
+<div class="flex flex-col justify-center items-center py-8">
+
+    <div class="container mx-auto">
+        <h1 class="text-7xl font-bold uppercase">{{page.bio.en.name}}</h1>
+        {% if page.bio.en.nickname %}<h2 class="text-5xl uppercase text-gray-500">"{{page.bio.en.nickname}}"</h2>{% endif %}
+    </div>
+    <div class="flex flex-col gap-9 mt-8 container mx-auto">
+        <div class="flex gap-9">
+            <div>
+                <img src="../../{{page.photo.profile}}" alt="{{page.bio.en.name}}"
+                    class="aspect-3/4 w-auto h-96">
+            </div>
+            <div class="text-3xl flex items-center">
+                <ul class="list-disc list-inside">
+                    <li><strong>Date of Birth:</strong> {{page.date_of_birth}}</li>
+                    <li><strong>Height:</strong> {{page.height}} cm</li>
+                    <li><strong>Weight:</strong> {{page.weight}} kg</li>
+                    <li><strong>Reach:</strong> {{page.reach}} cm</li>
+                    <li><strong>Stance:</strong> {{page.stance}}</li>
+                    <li><strong>Country:</strong> {{page.country}}</li>
+                    <li><strong>Gym:</strong> {{page.gym | default: "-"}}</li>
+                    <li><strong>Wins:</strong> <span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-800 font-semibold rounded">{{ page.record.wins | default: "-" }}</span></li>
+                    <li><strong>Losses:</strong> <span class="inline-flex items-center px-2 py-1 bg-red-100 text-red-800 font-semibold rounded">{{page.record.losses | default: "-"}}</span></li>
+                    <li><strong>Draws:</strong> <span class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-800 font-semibold rounded">{{ page.record.draws | default: "-" }}</span></li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <h3 class="text-4xl">Detailed statistics</h3>
+            <table class="w-full border-collapse border border-gray-500 bg-gray-50 text-xl mt-4">
+                <thead>
+                    <tr>
+                        <th class="border border-gray-300 p-4 uppercase">#</th>
+                        <th class="border border-gray-300 p-4 uppercase">Date</th>
+                        <th class="border border-gray-300 p-4 uppercase">Opponent</th>
+                        <th class="border border-gray-300 p-4 uppercase">Event</th>
+                        <th class="border border-gray-300 p-4 uppercase">Result</th>
+                        <th class="border border-gray-300 p-4 uppercase">Video</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if page.fights == nil or page.fights.size == 0 %}
+                    <tr>
+                        <td colspan="6" class="border border-gray-300 p-4 text-center text-gray-500">No data yet</td>
+                    </tr>
+                    {% else %}
+                    {% for fight in page.fights %}
+                    {% assign index = forloop.index %}
+                    <tr>
+                        <td class="border border-gray-300">{{index}}</td>
+                        <td class="border border-gray-300">{{ fight.date }}</td>
+                        <td class="border border-gray-300">{{ fight.opponent }}</td>
+                        <td class="border border-gray-300">{{ fight.event }}</td>
+                        <td class="border border-gray-300">{{ fight.result }} | Method:
+                            {{ fight.method }} | Round: {{ fight.round }} | Time: {{ fight.time }}</td>
+                        <td class="border border-gray-300">{{fight.video}}</td>
+                    </tr>
+                    {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

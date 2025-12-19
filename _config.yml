@@ -1,0 +1,59 @@
+name: Bare Knuckle Figting Records
+brand: BKFRec
+
+collections:
+  events:
+    output: true
+    permalink: /events/:name/
+  fighters:
+    output: true
+    permalink: /fighters/:name/
+  organisations:
+    output: true
+    permalink: /organisations/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "events"
+    values:
+      layout: "event"
+  - scope:
+      path: ""
+      type: "fighters"
+    values:
+      layout: "fighter"
+  - scope:
+      path: ""
+      type: "organisations"
+    values:
+      layout: "organisation"
+
+links:
+  en:
+    - name: Ratings
+      url: /en/raitings
+    - name: Figters
+      url: /en/figters 
+    - name: Events
+      url: /en/events
+    - name: Organisations
+      url: /en/organisations
+  ru:
+    - name: Ratings
+      url: /ru/raitings
+    - name: Figters
+      url: /ru/figters 
+    - name: Events
+      url: /ru/events
+    - name: Organisations
+      url: /ru/organisations
+
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - CNAME
+  - Dockerfile

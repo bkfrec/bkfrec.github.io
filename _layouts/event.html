@@ -1,0 +1,372 @@
+---
+layout: default
+---
+<div class="flex flex-col justify-center items-center py-8">
+    <div class="container mx-auto text-center">
+        <h1 class="text-5xl md:text-9xl font-bold">{{page.name}}</h1>
+
+        <h2 class="text-xl md:text-3xl mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query={{ page.venue | uri_escape }}" target="_blank"
+                rel="noopener noreferrer" class="text-inherit underline">
+                {{ page.venue }}
+            </a>
+        </h2>
+
+        <p id="eventDate" class="text-md text-gray-600 mt-1">{{page.when | date: "%B %d, %Y at %I:%M %p"}}</p>
+
+        {% if page.ppv %}
+        <p class="text-md text-gray-600 mt-1">
+            <a href="{{ page.ppv }}" target="_blank" rel="noopener noreferrer" class="text-inherit underline">
+                Pay-Per-View
+            </a>
+        </p>
+        {% endif %}
+
+        {% if page.tickets%}
+        <p class="text-md text-gray-600 mt-1">
+            <a href="{{ page.tickets }}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-md shadow focus:outline-none focus:ring-2 focus:ring-red-300 transition"
+               role="button" aria-label="Buy Tickets">
+            Buy Tickets
+            </a>
+        </p>
+        {% endif %}
+
+    </div>
+
+    {% assign event_data = page.cards %}
+    <div class="container mx-auto mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {% capture card_list %}main_card,prelim_card{% endcapture %}
+        {% assign cards = card_list | split: ',' %}
+        {% for card in cards %}
+        {% if card == 'main_card'%}
+        <h3 class="col-span-full text-2xl font-bold">Main Card</h2>
+            <div class="col-span-full border-t border-gray-700 mt-2 pt-2 text-sm text-center"></div>
+            {% elsif card == 'prelim_card'%}
+            <h3 class="col-span-full text-2xl font-bold mt-4">Preliminary Card</h2>
+                <div class="col-span-full border-t border-gray-700 mt-2 pt-2 text-sm text-center"></div>
+                {% endif %}
+                {% for card_pair in event_data[card] %}
+                {% assign black_corner_fighter = site.fighters | where: 'slug', card_pair.black_corner | first %}
+                {% assign white_corner_fighter = site.fighters | where: 'slug', card_pair.white_corner | first %}
+                {% if black_corner_fighter and white_corner_fighter %}
+                <div id="card-{{card_pair.black_corner}}-{{card_pair.white_corner}}"
+                    class="shadow-md rounded-lg p-3 grid grid-cols-3 gap-1 group/item hover:shadow-xl hover:cursor-pointer transition-shadow duration-300">
+                    <div id="fighter-{{card_pair.black_corner}}"
+                        class="flex flex-col items-center space-y-2 group/fighter hover:cursor-pointer transform transition-transform duration-200 hover:scale-105 hover:z-10 relative">
+                        <div id="bet-{{card_pair.black_corner}}"
+                            class="absolute inset-0 bg-green-500/30 rounded-lg opacity-0 group-hover/fighter:opacity-100 transition-opacity duration-200 flex justify-center items-center">
+                            <span class="text-xl text-white font-semibold text-center">bet on winning</span>
+                        </div>
+                        <img src="../../{{black_corner_fighter.photo.profile}}"
+                            alt="{{black_corner_fighter.bio.en.name}}" class="aspect-3/4 w-auto">
+
+                        <h3 class="text-base md:text-xl font-semibold text-center [word-spacing:100vw]">
+                            {{black_corner_fighter.bio.en.name}}
+                        </h3>
+                        <div class="flex relative z-10">
+                            <span
+                                class="inline-flex items-center px-2 py-1  bg-green-100 text-green-800 text-sm font-semibold">
+                                {{ black_corner_fighter.record.wins | default: black_corner_fighter.wins | default: 0 }}
+                            </span>
+                            <span
+                                class="inline-flex items-center px-2 py-1  bg-red-100 text-red-800 text-sm font-semibold">
+                                {{ black_corner_fighter.record.losses | default: black_corner_fighter.losses | default:
+                                0 }}
+                            </span>
+                            <span
+                                class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-800 text-sm font-semibold">
+                                {{ black_corner_fighter.record.draws | default: black_corner_fighter.draws | default:
+                                black_corner_fighter.draw | default: 0 }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl font-bold mt-12">VS</span>
+                        <span
+                            class="inline-flex items-center mt-2 px-1 py-1 rounded-full bg-gray-100 text-gray-800 text-sm font-semibold">
+                            {{card_pair.weight_class}} kg
+                        </span>
+                    </div>
+                    <div id="fighter-{{card_pair.white_corner}}"
+                        class="flex flex-col items-center space-y-2 group/fighter hover:cursor-pointer transform transition-transform duration-200 hover:scale-105 hover:z-10 relative">
+                        <div id="bet-{{card_pair.white_corner}}"
+                            class="absolute inset-0 bg-green-500/30 rounded-lg opacity-0 group-hover/fighter:opacity-100 transition-opacity duration-200 flex justify-center items-center">
+                            <span class="text-xl text-white font-semibold text-center">bet on winning</span>
+                        </div>
+                        <img src="../../{{white_corner_fighter.photo.profile}}"
+                            alt="{{white_corner_fighter.bio.en.name}}" class="aspect-3/4 w-auto">
+                        <h3 class="text-base  md:text-xl font-semibold text-center [word-spacing:100vw]">
+                            {{white_corner_fighter.bio.en.name}}
+                        </h3>
+                        <div class="flex  relative z-10">
+                            <span
+                                class="inline-flex items-center px-2 py-1  bg-green-100 text-green-800 text-sm font-semibold">
+                                {{ white_corner_fighter.record.wins | default: white_corner_fighter.wins | default: 0 }}
+                            </span>
+                            <span
+                                class="inline-flex items-center px-2 py-1  bg-red-100 text-red-800 text-sm font-semibold">
+                                {{ white_corner_fighter.record.losses | default: white_corner_fighter.losses | default:
+                                0 }}
+                            </span>
+                            <span
+                                class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-800 text-sm font-semibold">
+                                {{ white_corner_fighter.record.draws | default: white_corner_fighter.draws | default:
+                                white_corner_fighter.draw | default: 0 }}
+                            </span>
+                        </div>
+                    </div>
+                    <div id="details-{{card_pair.black_corner}}-{{card_pair.white_corner}}"
+                        class="hidden fixed inset-0 bg-zinc-200/75 flex items-center justify-center z-50">
+                        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 flex flex-col cursor-default">
+                            <button id="closedetails-{{card_pair.black_corner}}-{{card_pair.white_corner}}"
+                                class="self-end text-gray-600 hover:text-gray-900 text-2xl cursor-pointer">&times;</button>
+                            <div class="flex">
+                                <div class="flex flex-col p-1">
+                                    <div class="h-40 aspect-3/4 w-auto">
+                                        <img src="../../{{black_corner_fighter.photo.profile}}"
+                                            alt="{{black_corner_fighter.bio.en.name}}"
+                                            class="object-contain h-full w-full">
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-center [word-spacing:100vw]">
+                                        <a href="/fighters/{{ card_pair.black_corner }}"
+                                            class="text-inherit hover:underline">
+                                            {{ black_corner_fighter.bio.en.name }}
+                                        </a>
+                                    </h3>
+                                </div>
+                                <div class="flex justify-center items-center">
+                                    <h2 class="text-2xl font-bold self-center mx-2">VS</h2>
+                                </div>
+                                <div class="flex flex-col p-1">
+                                    <div class="h-40 aspect-3/4 w-auto">
+                                        <img src="../../{{white_corner_fighter.photo.profile}}"
+                                            alt="{{white_corner_fighter.bio.en.name}}"
+                                            class="object-contain h-full w-full">
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-center [word-spacing:100vw]">
+                                        <a href="/fighters/{{ card_pair.white_corner }}"
+                                            class="text-inherit hover:underline">
+                                            {{ white_corner_fighter.bio.en.name }}
+                                        </a>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div
+                                class="grid grid-cols-3 border-t border-gray-700 mt-2 pt-2 text-center items-center gap-1 gap-y-2">
+                                <div>{% assign birth_date = black_corner_fighter.date_of_birth | date: "%s" | plus: 0
+                                    %}{% assign today = "now" | date: "%s" | plus: 0 %}{% assign black_corner_age =
+                                    today | minus: birth_date | divided_by: 31536000 %}{{ black_corner_age }}</div>
+                                <div class="text-gray-500">Age</div>
+                                <div>{% assign birth_date = white_corner_fighter.date_of_birth | date: "%s" | plus: 0
+                                    %}{% assign today = "now" | date: "%s" | plus: 0 %}{% assign white_corner_age =
+                                    today | minus: birth_date | divided_by: 31536000 %}{{ white_corner_age }}</div>
+
+                                <div>{{black_corner_fighter.height}}</div>
+                                <div class="text-gray-500">Height(cm)</div>
+                                <div>{{white_corner_fighter.height}}</div>
+
+                                <div>{{black_corner_fighter.weight}}</div>
+                                <div class="text-gray-500">Weight(kg)</div>
+                                <div>{{white_corner_fighter.weight}}</div>
+
+                                <div>{{black_corner_fighter.reach}}</div>
+                                <div class="text-gray-500">Reach(cm)</div>
+                                <div>{{white_corner_fighter.reach}}</div>
+
+                                <div>{{black_corner_fighter.stance}}</div>
+                                <div class="text-gray-500">Stance</div>
+                                <div>{{white_corner_fighter.stance}}</div>
+
+                                <div>{{black_corner_fighter.record.wins | default: black_corner_fighter.wins | default:
+                                    0}}
+                                </div>
+                                <div class="text-gray-500">Wins</div>
+                                <div>{{white_corner_fighter.record.wins | default: white_corner_fighter.wins | default:
+                                    0}}
+                                </div>
+
+                                <div>{{black_corner_fighter.record.losses | default: black_corner_fighter.losses |
+                                    default: 0}}
+                                </div>
+                                <div class="text-gray-500">Losses</div>
+                                <div>{{white_corner_fighter.record.losses | default: white_corner_fighter.losses |
+                                    default: 0}}
+                                </div>
+
+                                <div>{{black_corner_fighter.record.draws | default: black_corner_fighter.draws |
+                                    default:
+                                    black_corner_fighter.draw | default: 0}}</div>
+                                <div class="text-gray-500">Draws</div>
+                                <div>{{white_corner_fighter.record.draws | default: white_corner_fighter.draws |
+                                    default:
+                                    white_corner_fighter.draw | default: 0}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {%endif%}
+                {% endfor %}
+                {% endfor %}
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="share-forecast-btn"
+            class="relative bg-green-600 text-white px-4 py-2 rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-300 transform transition-transform duration-200 hover:scale-105 hover:cursor-pointer animate-pulse pointer-events-auto"
+            title="Copy current link" aria-label="Share forecast">
+            <!-- subtle pulsing halo -->
+            <span class="absolute -inset-2 rounded-full bg-green-500/30 opacity-80 animate-ping"></span>
+            <div class="flex gap-1 items-center justify-center">
+                <iconify-icon icon="material-symbols:ios-share" height="none"
+                    style="width: 20px; height: 20px;"></iconify-icon>
+                <span class="relative z-10">Share forecast</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- tiny tooltip for feedback -->
+    <div id="share-tooltip"
+        class="fixed bottom-20 right-6 z-50 bg-black text-white text-sm px-3 py-1 rounded opacity-0 pointer-events-none transition-opacity">
+        Link copied!
+    </div>
+
+
+    <script lang="javascript">
+        const highlightFigters = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const b = urlParams.get('b');
+            const decodedB = b ? atob(b) : null;
+            if (decodedB) {
+                decodedB.split(',').forEach(f => {
+                    const fighterElem = document.getElementById(`fighter-${f}`);
+                    if (fighterElem) {
+                        fighterElem.click();
+                    }
+                });
+            }
+        };
+        document.addEventListener('DOMContentLoaded', function () {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const eventDateElem = document.getElementById('eventDate');
+            const eventDateStr = '{{page.when}}';
+            const eventDate = new Date(eventDateStr);
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', timeZone: timezone, timeZoneName: 'short' };
+            const formattedDate = eventDate.toLocaleString(undefined, options);
+            eventDateElem.textContent = formattedDate;
+
+            const fightCards = document.querySelectorAll('[class*="group/item"]');
+            const fighters = document.querySelectorAll('[id^="fighter-"]');
+            fighters.forEach(figter => {
+                figter.addEventListener('click', function (e) {
+                    const bet = this.querySelector('[id^="bet-"]');
+                    const figters = this.parentElement.querySelectorAll('[id^="fighter-"]');
+                    figters.values().filter(f => f !== this).forEach(f => {
+                        const otherBet = f.querySelector('[id^="bet-"]');
+                        if (otherBet) {
+                            otherBet.classList.remove('opacity-100');
+                            const otherImg = f.querySelector('img');
+                            const otherTitle = f.querySelector('h3');
+                            if (otherImg) {
+                                otherImg.classList.toggle('grayscale');
+                            }
+                            if (otherTitle) {
+                                otherTitle.classList.toggle('text-gray-400');
+                            }
+                        }
+                    });
+                    if (bet) {
+                        bet.classList.toggle('opacity-100');
+                    }
+                    const fighterImg = this.querySelector('img');
+                    const fighterTitle = this.querySelector('h3');
+                    if (fighterTitle) {
+                        fighterTitle.classList.remove('text-gray-400');
+                    }
+                    if (fighterImg) {
+                        fighterImg.classList.remove('grayscale');
+                    }
+
+                    const bettedFighters = Array.from(document.querySelectorAll('[id^="bet-"]'))
+                        .filter(bet => bet.classList.contains('opacity-100'))
+                        .map(bet => bet.id.replace(/^bet-/, ''));
+                    const newUrl = new URL(window.location.href);
+                    newUrl.searchParams.set('b', btoa(bettedFighters.join(',')));
+                    window.history.replaceState({}, '', newUrl);
+                    e.stopPropagation();
+                });
+            });
+
+            fightCards.forEach(card => {
+                card.addEventListener('click', function () {
+                    const details = this.querySelector('[id^="details-"]');
+                    if (details) {
+                        details.classList.remove('hidden');
+                    }
+                });
+            });
+            const modals = document.querySelectorAll('[id^="details-"]');
+            modals.forEach(modal => {
+                const closeBtn = modal.querySelector('[id^="closedetails-"]');
+                closeBtn.addEventListener('click', (e) => {
+                    modal.classList.add('hidden');
+                    e.stopPropagation();
+                }
+                );
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                    e.stopPropagation();
+                });
+            });
+
+            highlightFigters();
+
+            // Share forecast button behavior
+            const shareBtn = document.getElementById('share-forecast-btn');
+            const shareTooltip = document.getElementById('share-tooltip');
+
+            const showTooltip = (msg = 'Link copied!') => {
+                shareTooltip.textContent = msg;
+                shareTooltip.classList.remove('opacity-0');
+                shareTooltip.classList.add('opacity-100');
+                clearTimeout(shareTooltip._hideTimeout);
+                shareTooltip._hideTimeout = setTimeout(() => {
+                    shareTooltip.classList.remove('opacity-100');
+                    shareTooltip.classList.add('opacity-0');
+                }, 1800);
+            };
+
+            const fallbackCopy = (text) => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showTooltip();
+                } catch (e) {
+                    alert('Unable to copy link. Please copy it manually.');
+                }
+                document.body.removeChild(ta);
+            };
+
+            if (shareBtn) {
+                shareBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const url = window.location.href;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(() => {
+                            showTooltip();
+                        }).catch(() => {
+                            fallbackCopy(url);
+                        });
+                    } else {
+                        fallbackCopy(url);
+                    }
+                });
+            }
+        });
+    </script>

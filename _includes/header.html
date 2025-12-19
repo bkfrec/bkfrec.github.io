@@ -1,0 +1,16 @@
+<header class="bg-white shadow-md">
+    <nav class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-indigo-600">
+                {{site.brand}}
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                {% for link in site.links.en%}
+                <a href="{{ link.url }}" class="text-gray-700 hover:text-indigo-600 transition">{{ link.name }}</a>
+                {% endfor %}
+            </div>
+    </nav>
+</header>
